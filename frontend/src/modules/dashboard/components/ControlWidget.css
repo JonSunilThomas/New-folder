@@ -1,0 +1,170 @@
+/*
+================================================================================
+File: /frontend/src/modules/dashboard/components/ControlWidget.css
+Description: Modern, dark-themed styles for the ControlWidget component.
+================================================================================
+*/
+
+/* --- Base Container --- */
+.control-widget-container {
+  background-color: #282828; /* Dark grey background */
+  padding: 1rem;
+  margin-top: 0.75rem;
+  border-radius: 8px; /* Slightly larger radius */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Adjusted shadow for dark theme */
+  transition: background-color 0.2s ease-in-out;
+  border: 1px solid #333; /* Subtle border */
+}
+
+/* Optional: Slight background change on hover */
+/*
+.control-widget-container:hover {
+  background-color: #333;
+}
+*/
+
+/* --- Text Color --- */
+.control-widget-container,
+.control-widget-container label,
+.control-widget-container p {
+  color: #e0e0e0; /* Light grey text for contrast */
+}
+
+
+/* --- Button Styles --- */
+.control-button {
+  background-color: #1DB954; /* Spotify-like green accent */
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 1.4rem; /* Slightly larger padding */
+  border-radius: 50px; /* Pill shape */
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold; /* Bold text */
+  text-transform: uppercase; /* Uppercase text */
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+  display: inline-block; /* Ensure proper sizing */
+}
+
+.control-button:hover {
+  background-color: #1ed760; /* Lighter green on hover */
+}
+
+.control-button:active {
+  background-color: #1aa34a; /* Darker green on click */
+  transform: scale(0.97);
+}
+
+
+/* --- Slider Styles --- */
+.control-slider {
+  display: flex;
+  flex-direction: column;
+}
+
+.control-slider label {
+  font-size: 0.85rem; /* Slightly smaller label */
+  color: #b3b3b3; /* Lighter grey for label */
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.slider-input {
+  width: 100%;
+  cursor: pointer;
+  appearance: none; /* Override default look */
+  height: 8px; /* Slider track height */
+  background: #535353; /* Dark track */
+  border-radius: 5px;
+  outline: none;
+}
+
+/* Style the slider thumb (handle) */
+.slider-input::-webkit-slider-thumb { /* For Chrome/Safari */
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #b3b3b3; /* Light grey handle */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slider-input::-moz-range-thumb { /* For Firefox */
+  width: 18px;
+  height: 18px;
+  background: #b3b3b3;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none; /* Remove default border */
+  transition: background-color 0.2s ease;
+}
+
+.slider-input:hover::-webkit-slider-thumb {
+  background: #ffffff; /* White on hover */
+}
+.slider-input:hover::-moz-range-thumb {
+  background: #ffffff;
+}
+
+
+/* --- Toggle Styles (Styled as a Switch) --- */
+.control-toggle label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+.toggle-label {
+  margin-left: 0.75rem;
+  user-select: none;
+}
+
+/* Hide default checkbox */
+.toggle-checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+/* Create custom switch appearance */
+.toggle-checkbox + .toggle-label::before {
+  content: '';
+  display: inline-block;
+  width: 40px; /* Width of the switch track */
+  height: 20px; /* Height of the switch track */
+  background-color: #535353; /* Off state background */
+  border-radius: 10px; /* Rounded track */
+  position: relative;
+  transition: background-color 0.2s ease;
+  margin-right: 0.75rem; /* Space between switch and label */
+}
+
+/* Style the switch knob */
+.toggle-checkbox + .toggle-label::after {
+  content: '';
+  position: absolute;
+  width: 16px; /* Knob size */
+  height: 16px;
+  background-color: #b3b3b3; /* Knob color */
+  border-radius: 50%;
+  top: 2px; /* Position knob inside track */
+  left: 2px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Style when checked */
+.toggle-checkbox:checked + .toggle-label::before {
+  background-color: #1DB954; /* Green background when on */
+}
+
+.toggle-checkbox:checked + .toggle-label::after {
+  background-color: #ffffff; /* White knob when on */
+  transform: translateX(20px); /* Move knob to the right */
+}
+

@@ -1,0 +1,111 @@
+/*
+================================================================================
+File: /frontend/src/modules/dashboard/pages/DeviceDetailPage.css
+Description: Modern, dark-themed styles for the DeviceDetailPage component.
+================================================================================
+*/
+
+/* --- Base Page Layout --- */
+.device-detail-page {
+  padding: 30px 40px; /* Adjust padding */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #121212; /* Very dark background */
+  color: #e0e0e0; /* Light text */
+  min-height: 100vh; /* Ensure it takes full height */
+}
+
+.device-detail-page.loading,
+.device-detail-page.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  font-size: 1.2rem;
+}
+.device-detail-page.error {
+  color: #f8d7da; /* Light red for errors */
+}
+
+/* --- Header Section --- */
+.device-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Align items to the top */
+  margin-bottom: 30px;
+  border-bottom: 1px solid #333; /* Darker border */
+  padding-bottom: 20px;
+}
+
+.device-detail-header h1 {
+  margin: 10px 0 5px; /* Adjust spacing around title */
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff; /* White title */
+}
+
+.device-subtitle {
+  color: #b3b3b3; /* Lighter grey for subtitle */
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+/* --- Links --- */
+.back-link,
+.settings-link,
+.inline-link {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  color: #bb86fc; /* Purple accent color */
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 15px; /* Add space below back link */
+}
+
+.settings-link {
+  background-color: #333;
+  color: #e0e0e0;
+  padding: 10px 18px;
+  border-radius: 20px; /* Pill shape */
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.back-link:hover,
+.inline-link:hover {
+  color: #ffffff; /* White on hover */
+}
+
+.settings-link:hover {
+  background-color: #444;
+  color: #ffffff;
+}
+
+/* --- Sections --- */
+.device-detail-section {
+  margin-bottom: 40px;
+}
+
+.device-detail-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+/* --- Controls Grid --- */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Adjust min width */
+  gap: 20px;
+}
+
+.no-controls-message {
+  color: #b3b3b3;
+  font-style: italic;
+}
+

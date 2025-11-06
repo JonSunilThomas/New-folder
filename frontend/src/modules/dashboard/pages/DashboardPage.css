@@ -1,0 +1,336 @@
+/*
+================================================================================
+File: /frontend/src/modules/dashboard/pages/DashboardPage.css
+Description: Modern, dark-themed styles for the DashboardPage component.
+             (IMPROVED: Added nested device card styling)
+================================================================================
+*/
+
+/* --- Base Layout --- */
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+  background-color: #121212; /* Very dark background */
+  color: #e0e0e0; /* Light text */
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Prevent body scroll */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 250px;
+  background-color: #1e1e1e; /* Slightly lighter dark */
+  color: #a0a0a0; /* Lighter grey */
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #333; /* Subtle border */
+  border-radius: 0 10px 10px 0; /* Rounded right corners only */
+}
+
+.sidebar-header {
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid #333;
+}
+
+.sidebar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sidebar-nav {
+  flex-grow: 1; /* Take remaining space */
+  margin-top: 1.5rem;
+  padding: 0 0.75rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 8px; /* Softer rounded corners */
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #a0a0a0;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link svg {
+  margin-right: 0.75rem;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5px;
+}
+
+.sidebar-link:hover {
+  background-color: #2c2c2c; /* Darker grey on hover */
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background-color: #333; /* Active link background */
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid #333;
+}
+
+.user-info {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+
+/* --- Main Content Area --- */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Prevent main area scroll */
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem; /* Adjusted padding */
+  background-color: #1e1e1e; /* Same as sidebar */
+  border-bottom: 1px solid #333;
+  position: sticky; /* Keep header visible */
+  top: 0;
+  z-index: 10;
+  border-radius: 0 0 10px 0; /* Rounded bottom-right corner */
+}
+
+.main-title {
+  margin: 0;
+  font-size: 1.75rem; /* Adjusted size */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Space between buttons */
+}
+
+/* Generic Button Styles (Refine if using Button component) */
+.header-button {
+  display: flex;
+  align-items: center;
+  border: none;
+  padding: 0.6rem 1rem; /* Adjusted padding */
+  border-radius: 8px; /* Rounded buttons */
+  cursor: pointer;
+  font-size: 0.85rem; /* Smaller font */
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.header-button svg {
+   margin-right: 0.5rem;
+   width: 16px;
+   height: 16px;
+}
+
+.header-button.primary {
+  background-color: #bb86fc; /* Purple */
+  color: #121212; /* Dark text for contrast */
+}
+.header-button.primary:hover {
+  background-color: #a16ae8;
+}
+
+.header-button.secondary {
+  background-color: #333;
+  color: #e0e0e0;
+}
+.header-button.secondary:hover {
+   background-color: #444;
+}
+
+.header-button.danger {
+  background-color: #cf6679; /* Light red */
+  color: #121212;
+}
+.header-button.danger:hover {
+  background-color: #b05161;
+}
+
+.header-button:active {
+    transform: scale(0.97);
+}
+
+
+/* --- Content Area --- */
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto; /* Enable scroll ONLY for this area */
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #4a5568 #2d3748;
+}
+.content-area::-webkit-scrollbar { width: 8px; }
+.content-area::-webkit-scrollbar-track { background: #2d3748; }
+.content-area::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 4px; }
+.content-area::-webkit-scrollbar-thumb:hover { background: #718096; }
+
+.loading-text, .error-text {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: #888;
+}
+.error-text {
+   color: #cf6679;
+}
+
+
+/* --- Groups Grid --- */
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive grid */
+  gap: 1.5rem;
+}
+
+/* Styles for the Group component card */
+.group-container {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 12px; /* More rounded corners for cards */
+  padding: 1.5rem; /* Slightly more padding */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); /* Pronounced shadow for floating effect */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; /* Smooth transitions */
+}
+.group-container:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); /* Larger shadow on hover */
+    background-color: #252525; /* Slightly lighter on hover */
+}
+
+.group-container h3 {
+  color: #fff;
+  margin-top: 0; /* Remove default top margin */
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #444;
+}
+.group-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    /* Add spacing between device cards */
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* --- NEW: Styles for individual device cards within a group --- */
+.device-card-item { /* Assuming DeviceListItem component uses this class on its root */
+    background-color: #2c2c2c; /* Slightly lighter background for nesting */
+    border: 1px solid #444;
+    border-radius: 8px; /* Rounded corners for nested cards */
+    padding: 0.75rem 1rem; /* Padding inside the device card */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    transition: background-color 0.2s ease;
+}
+
+.device-card-item:hover {
+    background-color: #383838; /* Slightly lighter on hover */
+}
+
+.device-card-item a {
+    color: #bb86fc;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.device-card-item a:hover {
+    text-decoration: underline;
+}
+
+.device-status {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #a0a0a0;
+}
+
+.status-indicator { /* Replaces .online-indicator for flexibility */
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem; /* Space between dot and text */
+}
+
+.status-indicator.online {
+    background-color: #03dac6; /* Teal for online */
+}
+
+.status-indicator.offline {
+    background-color: #cf6679; /* Red for offline */
+}
+
+.status-indicator.unknown {
+    background-color: #888; /* Grey for unknown */
+}
+/* --- End NEW --- */
+
+.no-groups-message {
+  text-align: center;
+  margin-top: 3rem;
+  color: #888;
+}
+.no-groups-message p {
+    margin-bottom: 1rem;
+}
+
+
+/* --- Modal Form Styles (General) --- */
+.modal-form {
+  margin-top: 1rem;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #c0c0c0;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #444;
+  border-radius: 8px; /* Rounded input fields */
+  font-size: 1rem;
+  background-color: #2c2c2c;
+  color: #e0e0e0;
+  box-sizing: border-box;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #bb86fc;
+  box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.2);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+}
+/* Assume Button component handles its own variants */
+
